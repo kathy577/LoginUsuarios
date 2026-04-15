@@ -40,7 +40,13 @@ namespace LoginUsuarios
         }
 
         private void btnAceptar_Click(object sender, EventArgs e)
+
         {
+            if (txtPass.Text == txtRepetir.Text)
+            {
+                MessageBox.Show("Usuario registrado con exito");
+           
+            
             StreamWriter escribir = new StreamWriter("usuarios.txt", true);
             escribir.WriteLine("Usuario:" + txtUsuario.Text + "  " + "Alias:" + txtAlias.Text + "  " + "Pass:" + txtPass.Text );
 
@@ -51,6 +57,18 @@ namespace LoginUsuarios
 
             escribir.Close();
             escribir.Dispose();
+
+            }
+
+
+            else
+            {
+                MessageBox.Show("Las contraseñas no coinciden, intente de nuevo");
+                txtPass.Clear();
+                txtRepetir.Clear();
+                return;
+            }
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
